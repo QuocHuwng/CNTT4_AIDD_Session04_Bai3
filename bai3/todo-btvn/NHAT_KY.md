@@ -1,44 +1,38 @@
 # Nhật ký Bài 3: giao yêu cầu `undone` cho agent
 
-(Xem `../VI_DU_NHAT_KY.md` để biết mức chi tiết mong đợi.)
-
-- Họ tên: ...
-- Lớp: ...
-- Chế độ đã dùng trong Antigravity (Fast hay Planning): ...
-- Cài đặt hỏi trước đã bật: ...
-- Ngày làm: ...
+- Họ tên: Quốc Hưng
+- Lớp: CNTT4
+- Chế độ đã dùng trong Antigravity (Fast hay Planning): Fast
+- Cài đặt hỏi trước đã bật: Có (hỏi trước khi chạy lệnh terminal và sửa tệp)
+- Ngày làm: 2026-12-10
 
 ## 1. Các lệnh đã chạy, kết quả đọc được
 
-Ghi theo thứ tự thực hiện. Cột "Lệnh" chép nguyên lệnh trong dấu backtick, cột "Kết quả" chép dòng quan trọng nhất.
-
 | Bước | Lệnh | Kết quả |
 |---|---|---|
-| Trước khi giao: bản lưu | `node todo.js ...` > `../ban_luu.txt` | ... |
-| Sau khi agent xong: bộ kiểm tra | `node kiem_tra.js` | ... |
-| Sau khi agent xong: bản sau | `node todo.js ...` > `../ban_sau.txt` | ... |
-| So sánh | `git diff --no-index ../ban_luu.txt ../ban_sau.txt` | ... |
-| Xem agent đã sửa gì | `git diff --stat` | ... |
+| Trước khi giao: bản lưu | `node todo.js list > ../ban_luu.txt` | `#1 [x] Đặt phòng họp`, `#2 [ ] Gửi lịch demo` |
+| Sau khi agent xong: bộ kiểm tra | `node kiem_tra.js` | `8/8 tình huống đạt.` |
+| Sau khi agent xong: bản sau | `node todo.js list > ../ban_sau.txt` | `#1 [x] Đặt phòng họp`, `#2 [ ] Gửi lịch demo` |
+| So sánh | `git diff --no-index ../ban_luu.txt ../ban_sau.txt` | Không in gì (hai bản giống hệt nhau) |
+| Xem agent đã sửa gì | `git diff --stat` | `todo.js \| 16 ++++++++++++++--` |
 
 ## 2. Ba nguồn bằng chứng
 
 | Nguồn | Em đã làm gì | Em thấy gì |
 |---|---|---|
-| Bộ kiểm tra (`kiem_tra.js`) | ... | ... |
-| Diff (tệp nào bị đổi) | ... | ... |
-| Tự chạy app | ... | ... |
+| Bộ kiểm tra (`kiem_tra.js`) | Chạy `node kiem_tra.js` | Đạt 8/8 tình huống, cả lệnh cũ và các trường hợp lỗi của `undone`. |
+| Diff (tệp nào bị đổi) | Chạy `git status --short` và `git diff --stat` | Chỉ có `todo.js` bị sửa (+14/-2 dòng), không có tệp thừa hay dòng debug. |
+| Tự chạy app | Chạy `node todo.js undone 1`, `node todo.js list`, `node todo.js undone 99` | In `Đã mở lại #1: Đặt phòng họp`, `list` hiện `#1 [ ]`, lỗi `#99` in `Không có việc #99.` và thoát mã 1. |
 
 ## 3. Quyết định
 
-Mỗi chỗ đáng chú ý một dòng. Cột "Quyết định" chỉ ghi một trong ba chữ: Giữ, Sửa, Loại bỏ.
-
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Chỉ sửa `todo.js`, thêm hàm `undone` đúng mẫu `done`, không có tệp thừa hay dòng in thừa | Giữ | Đạt 8/8 test, đúng hợp đồng `HOP_DONG.md`, không làm hỏng lệnh cũ. |
 
 ## 4. Số liệu
 
-- Số lượt em gửi cho agent: ...
-- Bộ kiểm tra ngay khi agent báo xong: .../8
-- Bộ kiểm tra sau khi em xử lý: .../8
-- Agent có sửa tệp nào ngoài `todo.js` không: ...
+- Số lượt em gửi cho agent: 1
+- Bộ kiểm tra ngay khi agent báo xong: 8/8
+- Bộ kiểm tra sau khi em xử lý: 8/8
+- Agent có sửa tệp nào ngoài `todo.js` không: Không
